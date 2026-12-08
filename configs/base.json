@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "region": "nagpur",
+  "dem_dir": "data/dem",
+  "sitl_home": {
+    "lat": 21.1458,
+    "lon": 79.0882,
+    "alt_m": 306.8,
+    "heading_deg": 0.0
+  },
+  "splits": {
+    "train_lat_max": 21.10,
+    "cal_lat_max": 21.15,
+    "test_lat_min": 21.15
+  }
+}

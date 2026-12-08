@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+data/dem/*.tif
+outputs/
+logs/
+.DS_Store
