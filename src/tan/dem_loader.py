@@ -44,3 +44,34 @@ class DEMLoader:
     def close(self):
         for ds in self.datasets:
             ds.close()
+
+
+class DEMWindow:
+    """In-memory windowed slice of a GLO-30 tile for fast vectorized NumPy lookups."""
+    def __init__(self, data: np.ndarray, transform):
+        self.data = data
+        self.a, self.c = transform.a, transform.c
+        self.e, self.f = transform.e, transform.f
+        self.h, self.w = data.shape
+
+    def query(self, lats: np.ndarray, lons: np.ndarray) -> np.ndarray:
+        cols = np.clip(np.floor((lons - self.c) / self.a).astype(int), 0, self.w - 1)
+        rows = np.clip(np.floor((lats - self.f) / self.e).astype(int), 0, self.h - 1)
+        return self.data[rows, cols]
+
+
+def load_route_window(dem: DEMLoader, lats: np.ndarray, lons: np.ndarray, pad_deg: float = 0.05) -> DEMWindow:
+    lat_min, lat_max = float(lats.min()) - pad_deg, float(lats.max()) + pad_deg
+    lon_min, lon_max = float(lons.min()) - pad_deg, float(lons.max()) + pad_deg
+    lat_c, lon_c = float(lats.mean()), float(lons.mean())
+    for ds in dem.datasets:
+        b = ds.bounds
+        if b.left <= lon_c <= b.right and b.bottom <= lat_c <= b.top:
+            r1, c1 = ds.index(lon_min, lat_max)
+            r2, c2 = ds.index(lon_max, lat_min)
+            r0, c0 = max(0, min(r1, r2)), max(0, min(c1, c2))
+            h = min(ds.height - r0, abs(r2 - r1) + 1)
+            w = min(ds.width - c0, abs(c2 - c1) + 1)
+            win = Window(c0, r0, w, h)
+            return DEMWindow(ds.read(1, window=win).astype(np.float32), ds.window_transform(win))
+    raise ValueError("Route center outside loaded DEM tiles.")
