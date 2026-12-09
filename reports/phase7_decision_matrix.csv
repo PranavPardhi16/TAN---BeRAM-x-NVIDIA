@@ -1,0 +1,11 @@
+scenario,model,rmse_mean_m,rmse_std_m,p95_mean_m,max_mean_m,ms_per_update
+Nominal,R1_INS,39.13,1.9,63.79,66.53,0.0
+Nominal,R3_PF_RAW,27.74,5.82,43.8,46.3,0.04
+Nominal,B2_GRADIENT_PF,3.92,0.22,6.88,9.54,5.51
+Nominal,P4_PF_GATED,29.6,5.89,55.93,62.59,0.12
+Nominal,P5_PF_ENCODER,15.3,1.76,29.6,34.79,2.33
+High-Drift/Noisy,R1_INS,97.05,1.9,158.89,166.79,0.0
+High-Drift/Noisy,R3_PF_RAW,83.68,12.96,135.77,143.11,0.04
+High-Drift/Noisy,B2_GRADIENT_PF,11.42,3.83,21.74,28.82,5.47
+High-Drift/Noisy,P4_PF_GATED,98.48,7.72,169.69,183.17,0.1
+High-Drift/Noisy,P5_PF_ENCODER,63.15,14.05,105.11,120.7,1.93
